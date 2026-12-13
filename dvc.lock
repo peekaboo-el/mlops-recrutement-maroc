@@ -1,0 +1,88 @@
+schema: '2.0'
+stages:
+  preparation:
+    cmd: python prepare.py
+    deps:
+    - path: data/concours.xlsx
+      hash: md5
+      md5: aeedb613cf3a77df45ba17d038b7c63f
+      size: 2527841
+    - path: prepare.py
+      hash: md5
+      md5: 52861b62e1956aa390fed41da335eebd
+      size: 1557
+    outs:
+    - path: data/base.csv
+      hash: md5
+      md5: c1c6fd2fb5d0422aacf781bb41c26410
+      size: 1738912
+    - path: reports/trimestres.csv
+      hash: md5
+      md5: 7c20d006888ed39cda296cf7ec7b861c
+      size: 1424
+  entrainement:
+    cmd: python train.py --auto
+    deps:
+    - path: data/base.csv
+      hash: md5
+      md5: c1c6fd2fb5d0422aacf781bb41c26410
+      size: 1738912
+    - path: train.py
+      hash: md5
+      md5: d84f141c869bec4c899a56dc3e467368
+      size: 2536
+    params:
+      params.yaml:
+        arbres: 100
+        budgets:
+        - 5
+        - 10
+        - 20
+        - 30
+    outs:
+    - path: models
+      hash: md5
+      md5: f180d3880c012fe43da985978e66ce52.dir
+      size: 2448584
+      nfiles: 6
+    - path: reports/exemple.json
+      hash: md5
+      md5: d90fb35a5a3fcd5ff0aec74992b66ee9
+      size: 84
+    - path: reports/scores.csv
+      hash: md5
+      md5: a829d2aac3d98fccc8bc2bf918a400c2
+      size: 530
+  explications:
+    cmd: python explain.py
+    deps:
+    - path: data/base.csv
+      hash: md5
+      md5: c1c6fd2fb5d0422aacf781bb41c26410
+      size: 1738912
+    - path: explain.py
+      hash: md5
+      md5: e846654e4591b7bf5822c8239fb3b46a
+      size: 1480
+    - path: models
+      hash: md5
+      md5: f180d3880c012fe43da985978e66ce52.dir
+      size: 2448584
+      nfiles: 6
+    - path: train.py
+      hash: md5
+      md5: d84f141c869bec4c899a56dc3e467368
+      size: 2536
+    outs:
+    - path: reports/local.csv
+      hash: md5
+      md5: 9e8d4762561defc4f4fe4f88aa1666e6
+      size: 4637
+    - path: reports/permutation.png
+      hash: md5
+      md5: bc97c9a8956dc659e1141581ce88994c
+      size: 14573
+    - path: reports/shap.png
+      hash: md5
+      md5: 25ac293e7de402adb75dca02103d3d8f
+      size: 49228

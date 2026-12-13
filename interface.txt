@@ -1,0 +1,24 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Concours • Maroc</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f4ef;color:#123d3c;font:17px/1.5 system-ui;margin:6vh auto;padding:0 5%;max-width:1060px}header{font:bold 13px monospace;letter-spacing:2px;color:#177664}h1{font:normal clamp(32px,5vw,56px)/1.12 Georgia;margin:24px 0}main{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin:32px 0}form,section{padding:30px;background:white;border-radius:18px;min-width:0}section{background:#103f40;color:white}label{font-weight:600;font-size:14px}input,select{width:100%;font:inherit;background:#f5f7f6;padding:10px;border:1px solid #cbdad3;border-radius:7px;margin:6px 0 15px;color:inherit}strong{display:block;font-size:54px;color:#bfebbd;margin-top:22px}meter{width:100%;height:25px}small,footer{display:block;font-size:14px}footer{border-top:1px solid #b5c7bd;padding-top:18px} @media(max-width:720px){main{grid-template-columns:1fr}form,section{padding:20px}}
+</style>
+<header>MAROC &nbsp; / &nbsp; EMPLOI PUBLIC &nbsp; • &nbsp; MLOPS</header>
+<h1>Cette annonce sera-t-elle<br>parmi les plus consultées ?</h1>
+Le modèle estime si elle dépassera le 75ᵉ percentile des visites de son trimestre.
+<main><form id="form"><label>Établissement<select id="admin"></select></label>
+<label>Nombre de postes<input id="n" type="number" min="1" max="4000" value="10" required></label>
+<label>Date de publication<input id="date" type="date" value="2025-05-12" required></label>
+<label>Délai de candidature en jours<input id="d" type="number" min="0" max="365" value="21" required></label></form>
+<section aria-live="polite">Score du modèle<strong id="score"></strong><meter id="bar" min="0" max="1"></meter><h2 id="label"></h2>
+<small>Seuil de décision de 50 %. Ce score est indicatif. La pondération des classes empêche de le lire comme une probabilité calibrée.</small></section></main>
+<footer>Régression logistique • Données du MTNRA sur data.gov.ma, juillet 2012 à septembre 2025, ODbL. Les visites cumulées dépendent aussi de l’ancienneté de l’annonce. Le modèle ne prédit ni les candidatures ni les chances de recrutement.</footer>
+<script>
+const b=BASE_JSON,w=COEF_JSON,$=id=>document.getElementById(id);
+for(const a of Object.keys(b)) $("admin").add(new Option(a,a));
+$("admin").value=Object.keys(b).find(a=>a.includes("OFPPT"))||"Atlas Multiservices";
+function render(){
+if(!$("form").checkValidity()){$("score").textContent="—";$("label").textContent="Vérifie les champs";$("bar").value=0;return}
+let dt=$("date").valueAsDate,z=b[$("admin").value]+w[0]*($("n").value-1)+w[1]*($("d").value-14)+w[2]*dt.getUTCMonth()+w[3]*((dt.getUTCDay()+6)%7),s=1/(1+Math.exp(-z));
+$("score").textContent=(100*s).toFixed(1).replace(".",",")+" %";$("bar").value=s;$("label").textContent=s>=.5?"Forte popularité prévue":"Popularité normale prévue"}
+$("form").oninput=render;render()
+</script></html>

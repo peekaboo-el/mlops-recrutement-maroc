@@ -1,0 +1,15 @@
+pandas>=2.2,<3
+openpyxl>=3.1
+scikit-learn>=1.5,<1.9
+numpy>=1.26,<2.4
+requests
+pyyaml
+joblib
+flaml[automl]>=2.3,<3
+mlflow>=3.1,<4
+shap>=0.46
+lime
+matplotlib
+prefect>=3,<4
+dvc>=3,<4
+socksio

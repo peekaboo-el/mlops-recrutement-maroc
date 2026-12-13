@@ -1,0 +1,4 @@
+8101 {'predictions': [0]} médiane (ms) 7.11
+Requête incomplète rejetée 400
+8102 {'predictions': [0]} médiane (ms) 20.33
+Requête incomplète rejetée 400

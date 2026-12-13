@@ -1,0 +1,14 @@
+stages:
+  preparation:
+    cmd: python prepare.py
+    deps: [prepare.py, data/concours.xlsx]
+    outs: [data/base.csv, reports/trimestres.csv]
+  entrainement:
+    cmd: python train.py --auto
+    deps: [train.py, data/base.csv]
+    params: [budgets, arbres]
+    outs: [models, reports/exemple.json, reports/scores.csv]
+  explications:
+    cmd: python explain.py
+    deps: [train.py, explain.py, data/base.csv, models]
+    outs: [reports/local.csv, reports/shap.png, reports/permutation.png]

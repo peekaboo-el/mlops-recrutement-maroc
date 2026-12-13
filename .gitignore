@@ -1,0 +1,10 @@
+.venv/
+.cache/
+__pycache__/
+*.db*
+mlruns/
+mlartifacts/
+*.log
+.env
+data/base.csv
+models/

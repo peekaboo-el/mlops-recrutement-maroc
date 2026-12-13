@@ -1,0 +1,3 @@
+seuil_f1: 0.50
+budgets: [5, 10, 20, 30]
+arbres: 100
